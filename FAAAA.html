@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JULLSTD | Creative Graphic Portfolio</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Great+Vibes&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin: 0px;
+      padding: 0px;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    :root{
+      --gold:#f5c86b;
+      --gold-soft:#ffd98e;
+      --dark:#080808;
+      --dark-2:#111111;
+      --white:#ffffff;
+      --glass:rgba(255,255,255,0.08);
+      --border:rgba(255,255,255,0.14);
+    }
+
+    body{
+      font-family:'Inter',sans-serif;
+      background:
+      radial-gradient(circle at top left,#2a1b00 0%,transparent 30%),
+      radial-gradient(circle at bottom right,#201100 0%,transparent 25%),
+      linear-gradient(135deg,#050505,#0d0d0d 45%,#080808);
+      color:white;
+      overflow-x:hidden;
+      position:relative;
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      background:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size:40px 40px;
+      pointer-events:none;
+      z-index:0;
+    }
+
+    .glow{
+      position:fixed;
+      width:600px;
+      height:600px;
+      border-radius:50%;
+      background:radial-gradient(circle,var(--gold),transparent 70%);
+      opacity:.08;
+      filter:blur(60px);
+      z-index:0;
+      animation:floatGlow 10s ease-in-out infinite alternate;
+    }
+
+    .glow.one{
+      top:-200px;
+      left:-120px;
+    }
+
+    .glow.two{
+      right:-150px;
+      bottom:-250px;
+    }
+
+    @keyframes floatGlow{
+      from{transform:translateY(0) scale(1)}
+      to{transform:translateY(40px) scale(1.1)}
+    }
+
+    .container{
+      width:min(1400px,92%);
+      margin:auto;
+      position:relative;
+      z-index:2;
+    }
+
+    nav{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      padding:28px 0;
+      position:sticky;
+      top:0;
+      z-index:1000;
+      backdrop-filter:blur(16px);
+    }
+
+    .logo{
+      font-size:1.5rem;
+      font-weight:900;
+      letter-spacing:2px;
+      color:var(--gold);
+    }
+
+    nav ul{
+      display:flex;
+      gap:28px;
+      list-style:none;
+    }
+
+    nav a{
+      text-decoration:none;
+      color:#ddd;
+      transition:.3s;
+      font-weight:500;
+    }
+
+    nav a:hover{
+      color:var(--gold);
+    }
+
+    .nav-btn{
+      padding:12px 24px;
+      border-radius:50px;
+      border:1px solid rgba(245,200,107,.4);
+      background:rgba(245,200,107,.08);
+      color:var(--gold);
+      cursor:pointer;
+      transition:.35s;
+    }
+
+    .nav-btn:hover{
+      transform:translateY(-3px);
+      box-shadow:0 0 25px rgba(245,200,107,.25);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1.1fr 1fr;
+      align-items:center;
+      gap:40px;
+      position:relative;
+    }
+
+    .hero-left{
+      z-index:5;
+      position:relative;
+    }
+
+    .mini-label{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:12px 18px;
+      border-radius:999px;
+      background:var(--glass);
+      border:1px solid var(--border);
+      backdrop-filter:blur(15px);
+      margin-bottom:24px;
+    }
+
+    .dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 15px var(--gold);
+    }
+
+    .hero h1{
+      font-size:clamp(4rem,9vw,8rem);
+      line-height:.9;
+      font-weight:900;
+      letter-spacing:-5px;
+    }
+
+    .hero h1 span{
+      color:var(--gold);
+      text-shadow:0 0 20px rgba(245,200,107,.35);
+    }
+
+    .script{
+      font-family:'Great Vibes',cursive;
+      font-size:4rem;
+      color:#f4ead5;
+      margin-top:8px;
+    }
+
+    .desc{
+      margin-top:28px;
+      color:#cfcfcf;
+      line-height:1.9;
+      max-width:560px;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:18px;
+      margin-top:35px;
+      flex-wrap:wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary{
+      padding:16px 28px;
+      border:none;
+      border-radius:18px;
+      cursor:pointer;
+      font-weight:700;
+      transition:.35s;
+    }
+
+    .btn-primary{
+      background:linear-gradient(135deg,var(--gold),#ffe6a9);
+      color:#111;
+      box-shadow:0 10px 35px rgba(245,200,107,.3);
+    }
+
+    .btn-primary:hover{
+      transform:translateY(-4px) scale(1.03);
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.05);
+      color:white;
+      border:1px solid rgba(255,255,255,.12);
+      backdrop-filter:blur(12px);
+    }
+
+    .btn-secondary:hover{
+      color:var(--gold);
+      border-color:rgba(245,200,107,.35);
+    }
+    /* CHARACTER AREA */
+
+    .hero-right{
+      position:relative;
+      display:flex;
+      justify-content:right;
+      align-items:right;
+      min-height:10px;
+      width: 650px;
+    }
+
+    .hero-right img{
+        height: 800px;
+        width: auto;
+        animation: float 4s ease-in-out infinite,
+              glow 2s infinite alternate;
+
+   filter: drop-shadow(0 0 20px gold, 0,5);
+}
+
+@keyframes float{
+   0%{
+      transform: translateY(0px);
+   }
+   50%{
+      transform: translateY(-15px);
+   }
+   100%{
+      transform: translateY(0px);
+   }
+}
+
+@keyframes glow{
+   from{
+      filter: drop-shadow(0 0 5px rgb(0, 0, 0));
+   }
+   to{
+      filter: drop-shadow(0 0 15px rgb(255, 171, 46));
+   }
+}
+
+    .character-circle{
+      position:absolute;
+      width:620px;
+      height:620px;
+      border-radius:50%;
+      background:
+      radial-gradient(circle at center,rgba(255,223,160,.2),transparent 60%);
+      border:1px solid rgba(255,255,255,.08);
+      filter:blur(1px);
+    }
+
+    .outline{
+      position:absolute;
+      width:540px;
+      height:540px;
+      border-radius:50%;
+      border:1px solid rgba(255,255,255,.12);
+      z-index:1;
+      animation: rotate 30s linear infinite reverse;
+    }
+
+    .outline.two{
+      width:680px;
+      height:680px;
+      border-style:dashed;
+      opacity:.4;
+      animation:rotate 20s linear infinite;
+    }
+
+    @keyframes rotate{
+      from{
+        transform:rotate(0deg);
+      }
+      to{
+        transform:rotate(360deg);
+      }
+    }
+
+    @keyframes floating{
+      0%{transform:translateY(0px)}
+      50%{transform:translateY(-15px)}
+      100%{transform:translateY(0px)}
+    }
+
+    .glass-card{
+      position:relative;
+      z-index:5;
+      width:420px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(18px);
+      border-radius:30px;
+      padding:30px;
+      overflow:hidden;
+      box-shadow:0 20px 60px rgba(0,0,0,.4);
+      transition:.4s;
+    }
+
+    .glass-card:hover{
+      transform:translateY(-8px);
+    }
+
+    .glass-card::before{
+      content:"";
+      position:absolute;
+      inset:0;
+      background:linear-gradient(135deg,rgba(255,255,255,.08),transparent);
+      pointer-events:none;
+    }
+
+    .music-top{
+      display:flex;
+      align-items:center;
+      gap:16px;
+    }
+
+    .music-cover{
+      width:80px;
+      height:80px;
+      border-radius:20px;
+      object-fit:cover;
+    }
+
+    .music-info h3{
+      margin-bottom:6px;
+    }
+
+    .music-info p{
+      color:#bcbcbc;
+      font-size:.92rem;
+    }
+
+    .progress{
+      width:100%;
+      height:8px;
+      background:rgba(255,255,255,.1);
+      border-radius:999px;
+      overflow:hidden;
+      margin-top:20px;
+    }
+
+    .progress span{
+      display:block;
+      width:85%;
+      height:100%;
+      background:linear-gradient(90deg,var(--gold),#fff0bf);
+      animation:loading 4s infinite alternate;
+    }
+
+    @keyframes loading{
+      from{width:45%}
+      to{width:90%}
+    }
+
+    section{
+      padding: 40px 0;
+      position:relative;
+      z-index:2;
+      margin:60px;
+    }
+
+    .section-title{
+      font-size:3rem;
+      font-weight:900;
+      margin-bottom:18px;
+      margin:0px;
+    }
+
+    .section-title span{
+      color:var(--gold);
+    }
+
+    .section-sub{
+      max-width:760px;
+      color:#bfbfbf;
+      line-height:1.9;
+      margin-bottom:55px;
+    }
+
+    .bento{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:24px;
+    }
+
+    .card{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.1);
+      border-radius:32px;
+      padding:30px;
+      backdrop-filter:blur(16px);
+      position:relative;
+      overflow:hidden;
+      transition:.4s;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      border-color:rgba(245,200,107,.3);
+    }
+
+    .span-8{grid-column:span 8;}
+    .span-4{grid-column:span 4;}
+    .span-12{grid-column:span 12;}
+
+    .card h3{
+      font-size:1.4rem;
+      margin-bottom:15px;
+    }
+
+    .card p{
+      color:#bdbdbd;
+      line-height:1.8;
+    }
+
+    .skills-grid{
+      display:grid;
+      grid-template-columns:repeat(2,1fr);
+      gap:16px;
+      margin-top:20px;
+    }
+
+    .skill-box{
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:20px;
+      padding:18px;
+      transition:.3s;
+    }
+
+    .skill-box:hover{
+      transform:translateY(-5px);
+      border-color:rgba(245,200,107,.25);
+    }
+
+    .skill-box strong{
+      color:var(--gold-soft);
+      display:block;
+      margin-bottom:8px;
+    }
+
+    .portfolio-frame{
+      margin-top:28px;
+      width:100%;
+      height:600px;
+      border:none;
+      border-radius:24px;
+      background:#111;
+      overflow:hidden;
+      box-shadow:0 10px 40px rgba(0,0,0,.4);
+    }
+
+    .timeline{
+      display:flex;
+      flex-direction:column;
+      gap:26px;
+    }
+
+    .timeline-item{
+      display:flex;
+      gap:18px;
+    }
+
+    .timeline-dot{
+      width:18px;
+      height:18px;
+      border-radius:50%;
+      background:var(--gold);
+      box-shadow:0 0 15px rgba(245,200,107,.5);
+      margin-top:6px;
+      flex-shrink:0;
+    }
+
+    .timeline-content h4{
+      margin-bottom:8px;
+    }
+
+    .timeline-content p{
+      color:#bdbdbd;
+      line-height:1.8;
+    }
+
+    .contact-box{
+      text-align:center;
+      padding:70px 40px;
+      border-radius:40px;
+      background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.1);
+      backdrop-filter:blur(20px);
+    }
+
+    .contact-box h2{
+      font-size:3rem;
+      margin-bottom:18px;
+    }
+
+    .contact-box p{
+      color:#c4c4c4;
+      max-width:760px;
+      margin:auto;
+      line-height:1.9;
+    }
+
+    .contact-grid{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+      margin-top:40px;
+    }
+
+    .contact-card{
+      padding:24px;
+      border-radius:24px;
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      transition:.35s;
+    }
+
+    .contact-card:hover{
+      transform:translateY(-6px);
+      border-color:rgba(245,200,107,.35);
+    }
+
+    .contact-card h3{
+      margin-bottom:10px;
+      color:var(--gold);
+    }
+
+    .contact-card a{
+      color:white;
+      text-decoration:none;
+    }
+
+    footer{
+      padding:50px 0 80px;
+      text-align:center;
+      color:#777;
+    }
+
+    .fade-up{
+      opacity:0;
+      transform:translateY(40px);
+      transition:1s ease;
+    }
+
+    .fade-up.active{
+      opacity:1;
+      transform:translateY(0);
+    }
+
+    @media(max-width:1100px){
+
+      .hero{
+        grid-template-columns:1fr;
+        text-align:center;
+      }
+
+      .hero-left{
+        order:2;
+      }
+
+      .hero-right{
+        order:1;
+        min-height:200px;
+      }
+
+      .desc{
+        margin:auto;
+      }
+
+      .hero-actions{
+        justify-content:center;
+      }
+
+      .bento{
+        grid-template-columns:1fr;
+      }
+
+      .span-8,
+      .span-4,
+      .span-12{
+        grid-column:span 1;
+      }
+
+    }
+
+    @media(max-width:768px){
+
+      nav ul{
+        display:none;
+      }
+
+      .hero h1{
+        font-size:4rem;
+      }
+
+      .script{
+        font-size:3rem;
+      }
+
+      .glass-card{
+        width:100%;
+      }
+
+      .section-title,
+      .contact-box h2{
+        font-size:2.3rem;
+      }
+
+      .portfolio-frame{
+        height:400px;
+      }
+
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="glow one"></div>
+  <div class="glow two"></div>
+
+  <div class="container">
+
+    <nav>
+      <div class="logo">JULLSTD</div>
+
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#portfolio">Portfolio</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <button class="nav-btn" onclick="scrollToContact()">Hire Me</button>
+    </nav>
+
+    <section class="hero" id="home">
+
+      <div class="hero-left fade-up">
+
+        <div class="mini-label">
+          <div class="dot"></div>
+          Creative Graphic Portfolio
+        </div>
+
+        <h1>JULL<span>STD</span></h1>
+
+        <div class="script">Designer Graphic</div>
+
+        <p class="desc">
+          Jullstd adalah brand desain grafis kreatif yang menghadirkan visual modern,
+          estetik, dan profesional untuk membantu meningkatkan daya tarik bisnis
+          maupun personal branding. Dengan fokus pada detail visual dan identitas
+          yang kuat, setiap desain dibuat agar tampil premium dan berkesan.
+        </p>
+
+        <div class="hero-actions">
+          <button class="btn-primary" onclick="scrollToPortfolio()">Explore Portfolio</button>
+          <button class="btn-secondary" onclick="scrollToContact()">Contact Me</button>
+        </div>
+      </div>
+
+      <div class="hero-right fade-up">
+        <img src="AVA1.png" alt="character">
+        <div class="character-circle"></div>
+        <div class="outline"></div>
+        <div class="outline.two"></div>
+      </div>
+
+    </section>
+
+    <section id="about">
+
+      <div class="fade-up">
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <p class="section-sub">
+          Jullstd adalah brand desain grafis kreatif yang berfokus pada pembuatan
+          visual modern, elegan, dan profesional untuk kebutuhan bisnis maupun
+          personal branding.
+        </p>
+      </div>
+
+      <div class="bento">
+
+        <div class="card span-8 fade-up">
+          <h3>Creative Graphic Design</h3>
+
+          <p>
+            Menghadirkan desain visual modern dengan kombinasi warna premium,
+            komposisi elegan, dan identitas visual yang kuat untuk meningkatkan
+            kualitas branding bisnis maupun personal.
+          </p>
+
+          <div class="portfolio-frame" style="height:300px;background:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1200&auto=format&fit=crop') center/cover"></div>
+
+        </div>
+
+        <div class="card span-4 fade-up">
+
+          <h3>Design Services</h3>
+
+          <div class="skills-grid">
+
+            <div class="skill-box">
+              <strong>Logo Design</strong>
+              Visual Branding
+            </div>
+
+            <div class="skill-box">
+              <strong>Flyer Design</strong>
+              Promotion Media
+            </div>
+
+            <div class="skill-box">
+              <strong>Clothing Design</strong>
+              Apparel & Merchandise
+            </div>
+
+            <div class="skill-box">
+              <strong>Banner Design</strong>
+              Digital & Print
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="portfolio">
+
+      <div class="fade-up">
+        <h2 class="section-title">My <span>Portfolio</span></h2>
+
+        <p class="section-sub">
+          Portfolio interaktif yang langsung terhubung dengan Google Drive untuk
+          menampilkan hasil karya desain grafis secara modern dan profesional.
+        </p>
+      </div>
+
+      <div class="card fade-up">
+
+        <h3 style="margin-bottom:18px">Interactive Portfolio Showcase</h3>
+
+        <p>
+          Klik fullscreen pada viewer untuk melihat portfolio dengan tampilan lebih nyaman.
+        </p>
+
+        <iframe
+          class="portfolio-frame"
+          src="https://drive.google.com/file/d/1MGukh-1X1e_p0psardOdO8jNqwYgMUg6/preview"
+          allow="autoplay">
+        </iframe>
+
+      </div>
+
+    </section>
+
+    <section id="experience">
+
+      <div class="fade-up">
+        <h2 class="section-title">Experience <span>& Journey</span></h2>
+
+        <p class="section-sub">
+          Perjalanan kreatif dalam membangun desain visual modern,
+          branding profesional, dan berbagai kebutuhan desain grafis digital.
+        </p>
+      </div>
+
+      <div class="card fade-up">
+
+        <div class="timeline">
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+              <h4>2026 — Media Center HMP MPI</h4>
+              <p>
+                Anggota tim media center HMP MPI yang
+                bertanggung jawab dalam pembuatan konten visual.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+              <h4>2025 — Staff Media DEMA FTK</h4>
+              <p>
+                Mengembangkan konten visual kreatif 
+                untuk kebutuhan visual dan personal branding.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-item">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+              <h4>2024 — Visual Design Freelancer</h4>
+              <p>
+                Membuat berbagai konsep desain modern untuk media sosial dan promosi digital.
+              </p>
+            </div>
+          </div>
+
+                    <div class="timeline-item">
+            <div class="timeline-dot"></div>
+
+            <div class="timeline-content">
+              <h4>2023 — Multimedia Pondok Pesantren</h4>
+              <p>
+                Membuat berbagai konsep desain modern untuk media sosial
+                dan personal branding.
+              </p>
+            </div>
+          </div>
+
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section id="contact">
+
+      <div class="contact-box fade-up">
+
+        <h2>Let's Create Amazing Designs</h2>
+
+        <p>
+          Siap membantu kebutuhan desain grafis untuk branding bisnis,
+          promosi digital, media sosial, logo, banner, flyer,
+          hingga desain apparel dengan tampilan modern dan profesional.
+        </p>
+
+        <div class="contact-grid">
+
+          <div class="contact-card">
+            <h3>WhatsApp</h3>
+            <a href="https://wa.me/6287784534130" target="_blank">
+              087784534130
+            </a>
+          </div>
+
+          <div class="contact-card">
+            <h3>Instagram</h3>
+            <a href="https://instagram.com/faizaln._" target="_blank">
+              @faizaln._
+            </a>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <footer>
+      © 2026 Jullstd Portfolio — Creative Graphic Design & Visual Branding
+    </footer>
+
+  </div>
+
+  <script>
+
+    function scrollToPortfolio(){
+      document.getElementById('portfolio').scrollIntoView({behavior:'smooth'});
+    }
+
+    function scrollToContact(){
+      document.getElementById('contact').scrollIntoView({behavior:'smooth'});
+    }
+
+    const observer = new IntersectionObserver((entries)=>{
+
+      entries.forEach(entry=>{
+
+        if(entry.isIntersecting){
+          entry.target.classList.add('active');
+        }
+
+      });
+
+    },{
+      threshold:0.15
+    });
+
+    document.querySelectorAll('.fade-up').forEach(el=>{
+      observer.observe(el);
+    });
+
+    document.addEventListener('mousemove',(e)=>{
+
+      const x = (window.innerWidth / 2 - e.pageX) / 60;
+      const y = (window.innerHeight / 2 - e.pageY) / 60;
+    });
+
+  </script>
+
+</body>
+</html>
